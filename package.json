@@ -1,0 +1,16 @@
+{
+  "name": "hardhat-project",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.18"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.2.0",
+    "hardhat-project": "file:"
+  },
+  "scripts": {
+    "start": "npx hardhat node --hostname 127.0.0.1 --port 8545",
+    "deploy": "npx hardhat run scripts/Deploy.js --network localhost",
+    "web": "npx tailwindcss -i ./view/style/input.css -o ./view/style/output.css --watch"
+  }
+}
