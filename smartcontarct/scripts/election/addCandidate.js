@@ -2,10 +2,10 @@ const { ethers } = require("hardhat");
 
 async function main() {
   try {
-    const contract = await ethers.getContractFactory("Voter");
-    const owner = await contract.attach("0x5FbDB2315678afecb367f032d93F642f64180aa3");
+    const [minterSigner] = await ethers.getSigners();
+    const contract = await ethers.getContractAt("CampusElection", "0x5FbDB2315678afecb367f032d93F642f64180aa3", minterSigner);
 
-    const candidates = await owner.addCandidate("anis baswedan", "1");
+    const candidates = await contract.addCandidate("anita", "Manajemen");
     console.log(candidates);
   } catch (error) {
     console.log(error);
